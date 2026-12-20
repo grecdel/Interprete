@@ -5,7 +5,8 @@ Ce fichier est lu automatiquement par Claude Code au démarrage.
 ## Le projet
 Prototype d'assistance journalistique : une bulle ouvre un volet latéral (micro et transcription, propos à vérifier,
 sources, relances, dossier d'enquête, OSINT). Versions Android, Fedora (.rpm) et AppImage, publiées dans les Releases
-GitHub (dernière publiée : 0.6.0 ; la 0.7.0 est prête dans `main`, pas encore publiée). Le dépôt est **public**.
+GitHub (dernière : 0.7.0, Linux seulement ; l'APK Android 0.7 attend une clé de signature, la 0.6 reste proposée).
+Publier une version : bouton « Publier une version » (Actions) ou `release.yml`. Le dépôt est **public**.
 - Serveur Python : `server.py`, `osint.py` ; ordinateur : `desktop/`, `desktop_backend.py` ; Android : `android/` ;
   interface : `static/` ; tests : `tests/`.
 - Documents : `docs/USAGE.md`, `docs/INSTALLATION.md`, `docs/DEVELOPMENT.md`, `docs/ANDROID.md`, `docs/DESKTOP.md`,
