@@ -5,7 +5,7 @@ Ce fichier est lu automatiquement par Claude Code au démarrage.
 ## Le projet
 Prototype d'assistance journalistique : une bulle ouvre un volet latéral (micro et transcription, propos à vérifier,
 sources, relances, dossier d'enquête, OSINT). Versions Android, Fedora (.rpm) et AppImage, publiées dans les Releases
-GitHub (dernière : 0.7.0). Le dépôt est **public**.
+GitHub (dernière publiée : 0.6.0 ; la 0.7.0 est prête dans `main`, pas encore publiée). Le dépôt est **public**.
 - Serveur Python : `server.py`, `osint.py` ; ordinateur : `desktop/`, `desktop_backend.py` ; Android : `android/` ;
   interface : `static/` ; tests : `tests/`.
 - Documents : `docs/USAGE.md`, `docs/INSTALLATION.md`, `docs/DEVELOPMENT.md`, `docs/ANDROID.md`, `docs/DESKTOP.md`,
@@ -26,4 +26,6 @@ GitHub (dernière : 0.7.0). Le dépôt est **public**.
 - **Aucun secret** (jeton, mot de passe, clé privée) dans le code, le dépôt, les journaux ou la conversation ;
   ne jamais demander au propriétaire de coller un secret dans la conversation.
 - Vérifier soi-même (tests, captures) avant de dire qu'une chose marche ; dire franchement ce qui n'a pas pu être essayé.
+- Les images du README (`docs/images/`) sont de vraies captures de l'appli, avec des données fictives : les refaire avec
+  `node scripts/capture_readme.cjs` quand l'interface change. Aucune image générée par IA.
 - Mettre à jour ce fichier quand une décision du propriétaire change le projet.

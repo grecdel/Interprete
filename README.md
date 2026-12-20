@@ -11,17 +11,111 @@
 
 Une **bulle discrète** ouvre un **volet latéral** : le micro, les propos à vérifier et les sources restent à portée de main. Un dossier rassemble les documents ; un tableau d’enquête aide à relire les connexions après l’échange.
 
-![Interprète — aperçu du thème sombre et du volet latéral](docs/assets/hero.png)
+![La bulle d’Interprète, agrandie, à côté du volet latéral qui affiche une affirmation, ses sources et une question de relance](docs/images/accroche.png)
 
-Quatre matières animées : **Pastel · eau**, **Sombre · électricité violette**, **Matrix · données numériques**, **Enquête · fumée**.
-
-![Les quatre matières de la bulle Interprète](docs/assets/orb-materials.png)
-
-*Aperçu du principe de l’interface sur Linux ; données fictives de démonstration. La disposition varie selon la plateforme et la taille d’écran.*
+*La bulle (agrandie) et le volet latéral, en ambiance sombre. Données fictives de démonstration. La disposition varie selon la plateforme et la taille d’écran.*
 
 > **Prototype d’assistance journalistique.** Interprète propose des pistes, des sources et des relances. La rédaction garde la responsabilité du recoupement ; aucun verdict automatique n’est infaillible.
 
 > **Nouveau dans la 0.7** : une bulle vivante qui réagit à la voix, une relance rapide avant les sources, un niveau de preuve sur chaque carte, la préparation de l’interview, la correction de la transcription et un dossier de preuves à partager. [Voir les notes de version](docs/RELEASE-0.7.0.md).
+
+## Les fonctions en images
+
+> Ces images sont de vraies captures de la version 0.7, prises dans l’application en marche. Les propos, les analyses et les sources qu’elles montrent sont des **exemples fictifs** (adresses `example.org`) : aucune vraie recherche n’a été lancée pour les produire.
+
+### Une bulle vivante
+
+![La bulle dans ses quatre états : au repos, à l’écoute, en recherche, relance prête](docs/images/bulle-etats.png)
+
+La bulle montre ce que fait l’assistant. De gauche à droite : au repos, à l’écoute, en pleine recherche, puis quand une question de relance est prête.
+
+### Écouter et transcrire
+
+<img src="docs/images/ecouter.png" width="340" alt="Le volet pendant l’écoute : la phrase entendue s’affiche et la recherche de sources démarre">
+
+Un clic sur « Écouter » : ce qui est dit s’affiche sur une ligne, et la recherche de sources démarre toute seule.
+
+### Examiner une affirmation
+
+<img src="docs/images/verifier.png" width="346" alt="Une carte : l’affirmation, ce que disent les sources, le niveau de preuve, une question de relance et les sources à consulter">
+
+Chaque affirmation reçoit une carte : ce que disent les sources, un niveau de preuve en trois crans, une question pour rebondir et les liens à ouvrir. La rédaction garde la main : ce sont des pistes à relire, pas un jugement.
+
+### La relance prête, même volet fermé
+
+<img src="docs/images/relance-prete.png" width="353" alt="Volet fermé, la question de relance s’affiche à côté de la bulle">
+
+Volet réduit, la bulle signale qu’une question est prête. Dans le navigateur, la question s’affiche à côté d’elle.
+
+### Une première piste en quelques secondes
+
+<img src="docs/images/relance-rapide.png" width="340" alt="Une carte provisoire, marquée « rien n’est encore vérifié », avec une première question de relance">
+
+Avant même les sources, une question provisoire apparaît. Elle est clairement marquée : rien n’est encore vérifié.
+
+### Tous les outils derrière le bouton « + »
+
+<img src="docs/images/menu-outils.png" width="358" alt="Le menu des outils : filmer, dossier d’enquête, outils de lecture, sources publiques, préparation">
+
+Filmer l’interview, ouvrir le dossier d’enquête, expliquer un terme, chercher dans les sources publiques ou préparer l’échange.
+
+### Préparer l’interview
+
+<img src="docs/images/preparer.png" width="360" alt="Le formulaire de préparation : interlocuteur, sujet, date, propos attendus, mots à surveiller">
+
+Avant l’échange, on note l’interlocuteur, le sujet, les propos attendus et les mots à surveiller. Un mot surveillé déclenche une recherche immédiate.
+
+### Filmer l’interview, puis la revoir
+
+| Pendant le tournage | Après : revoir avec la transcription |
+|---|---|
+| <img src="docs/images/filmer.png" width="320" alt="Le volet pendant le tournage, avec l’aperçu vidéo et le témoin REC"> | <img src="docs/images/revoir-video.png" width="470" alt="La vidéo et les phrases transcrites ; une phrase ramène au passage"> |
+
+On filme avec la caméra, ou on filme un écran. Ensuite, un clic sur une phrase ramène la vidéo au bon moment. La vidéo reste sur l’appareil. *Sur ces captures, la mire verte de test du navigateur remplace la caméra.*
+
+### Relire et corriger la transcription
+
+<img src="docs/images/corriger.png" width="340" alt="L’archive : un fragment corrigé, avec le texte entendu à l’origine">
+
+Une phrase mal entendue se corrige en deux gestes. Le texte entendu à l’origine reste noté.
+
+### Le dossier de preuves
+
+<img src="docs/images/dossier-de-preuves.png" width="600" alt="Le dossier de preuves : propos, niveau de preuve, relance, sources, extraits et limites">
+
+Un fichier à transmettre à la rédaction : les propos, le niveau de preuve, les relances, les sources et les limites.
+
+### Le compte rendu et la carte des connexions
+
+![Le compte rendu de la session, avec la transcription horodatée](docs/images/compte-rendu.png)
+
+![La carte : propos d’origine, affirmations examinées et sources citées, reliés entre eux](docs/images/carte-des-connexions.png)
+
+Après l’interview, le compte rendu rassemble ce qui a été entendu. La carte relie les propos, les affirmations et les sources ; un trait rouge signale deux déclarations à comparer. Le [tableau d’enquête](#après-linterview--le-tableau-denquête) en donne une version façon liège et fils rouges.
+
+### Le dossier d’enquête
+
+<img src="docs/images/dossier-enquete.png" width="600" alt="Une pièce du dossier : son empreinte, ses notes et le texte extrait du PDF">
+
+Les documents restent sur l’appareil, avec leur empreinte et vos notes. Le texte d’un PDF ou d’une image est extrait sur place, sans envoi.
+
+### Chercher dans les sources publiques
+
+<img src="docs/images/osint.png" width="600" alt="La recherche dans les sources publiques, avec une notice à conserver dans le dossier">
+
+Huit sources publiques s’interrogent depuis le dossier (data.gouv.fr, Wikidata, Crossref…). Une notice utile se garde d’un clic. *Ici, une notice d’exemple.*
+
+### Jargon et calcul
+
+<img src="docs/images/outils-de-lecture.png" width="360" alt="Les outils de lecture : explication du jargon, calcul d’une variation, recherche d’une citation">
+
+Un glossaire explique les termes techniques, un calculateur contrôle un pourcentage, et une comparaison retrouve une citation dans un texte. Ces outils fonctionnent sans Internet.
+
+### Cinq ambiances
+
+![Le même volet dans les cinq ambiances : Pastel, Sombre, Matrix, Enquête et Feu](docs/images/ambiances.png)
+
+Pastel, Sombre, Matrix, Enquête et Feu. Par défaut, l’ambiance suit le mode clair ou sombre du système ; la bulle prend les couleurs de l’ambiance.
 
 ## Le volet latéral : l’essentiel pendant l’échange
 
@@ -72,7 +166,7 @@ Le calculateur peut vérifier que passer de 100 à 120 représente +20 %. Il ne 
 
 L’archive HTML propose une carte des propos, des sources et des pièces. Le thème **enquête** apporte un tableau en liège, des dossiers, des photos façon Polaroïd et des fils rouges. Recherche, zoom et vue d’ensemble aident à retrouver les liens utiles ; l’ambiance jazzy locale reste optionnelle.
 
-![Tableau d’enquête avec recherche, pièces importées et connexions — données fictives](docs/assets/investigation-board.png)
+![Tableau d’enquête avec recherche, pièces importées et connexions — données fictives](docs/images/tableau-enquete.png)
 
 Sélectionner une fiche isole ses liens. Dans un dossier ZIP audio Android, les propos associés donnent accès aux extraits conservés. Les imports réalisés directement dans la carte autonome sont **temporaires** : utiliser le dossier d’enquête de l’application pour les conserver.
 
