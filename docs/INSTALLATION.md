@@ -2,7 +2,7 @@
 
 ## Android
 
-1. Télécharger [Interprete-0.7.0-android.apk](https://github.com/grecdel/Interprete/releases/download/v0.7.0/Interprete-0.7.0-android.apk).
+1. Télécharger [Interprete-0.6.0-android.apk](https://github.com/grecdel/Interprete/releases/download/v0.6.0/Interprete-0.6.0-android.apk). La version 0.7 pour Android n’est pas encore disponible : son APK doit d’abord être signé.
 2. Ouvrir le fichier depuis Téléchargements ; autoriser l’installation depuis cette source si Android le demande.
 3. Installer comme mise à jour de la version précédente, avec la même signature, sans désinstaller pour conserver les données mémorisées. Exporter toute session en cours avant une mise à jour.
 4. Dans Réglages, renseigner la clé API OpenAI pour la transcription et les vérifications. Les connecteurs documentaires et l’OCR n’en ont pas besoin.

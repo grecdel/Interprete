@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "electron": "45.2.2",
-    "electron-builder": "26.18.0",
+    "electron-builder": "26.18.1",
     "pdfjs-dist": "6.5.438",
     "playwright": "1.62.0",
     "tesseract.js": "6.0.1"
@@ -49,7 +49,7 @@
         "tar.gz"
       ],
       "category": "Utility",
-      "synopsis": "Assistant de vérification journalistique",
+      "synopsis": "Assistant de v\u00e9rification journalistique",
       "maintainer": "Grec Del (https://github.com/grecdel/Interprete)",
       "vendor": "Interprete",
       "icon": "docs/assets/icon.png",
@@ -74,6 +74,12 @@
   },
   "desktopName": "Interprete.desktop",
   "overrides": {
-    "minimatch@>=7.0.0 <11.0.1": "11.0.1"
+    "minimatch@>=7.0.0 <11.0.19": "11.0.19",
+    "tar@<8.1.10": "8.1.10",
+    "semver@>=7.0.0 <7.8.6": "7.8.6",
+    "glob@<15.0.9": "15.0.9",
+    "temp": {
+      "rimraf": "6.1.5"
+    }
   }
 }

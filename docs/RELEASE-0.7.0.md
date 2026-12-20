@@ -39,7 +39,7 @@ La bulle devient une sphère de particules vivante, aux couleurs de chacune des 
 
 ## Installation
 
-- Android 8+ : installer `Interprete-0.7.0-android.apk`. La bulle au-dessus des applications utilise le nouveau rendu à partir d’Android 13.
+- Android 8+ : l’APK de la 0.7 sera ajouté à cette version dès qu’il sera signé ; en attendant, la 0.6 reste disponible. La bulle au-dessus des applications utilise le nouveau rendu à partir d’Android 13.
 - Fedora : ouvrir `Interprete-0.7.0-linux-x86_64.rpm` d’un double-clic et choisir Installer ; Interprète rejoint les applications.
 - Autres Linux x86_64 : rendre `Interprete-0.7.0-linux-x86_64.AppImage` exécutable, puis le lancer. Une archive portable `.tar.gz` est également fournie.
 - Les sommes SHA-256 et les informations de signature Android accompagnent les fichiers.
