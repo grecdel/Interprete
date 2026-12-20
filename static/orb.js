@@ -11,10 +11,12 @@
   if (!companion || !bubble) return;
   // One particle sphere for every theme; only the colours change.
   const MATERIALS = {
-    pastel: {id: 0, light: '#7fe6ff', mid: '#8f7dff', hot: '#ff9fd6', base: '#5a7bd8'},
+    // Light panels need deeper colours than dark ones: pale dots disappear on a pale ground.
+    // `flash` is the colour of the follow-up ring; without it, the ring is `hot` whitened (right for dark panels).
+    pastel: {id: 0, light: '#3fb2e6', mid: '#7361e8', hot: '#ee62b0', base: '#8c9cf0', flash: '#ee62b0'},
     dark: {id: 1, light: '#46f0c8', mid: '#9b5cff', hot: '#ff6fd8', base: '#2a1460'},
     matrix: {id: 2, light: '#6dffb0', mid: '#19c27a', hot: '#d4ff93', base: '#04351d'},
-    investigation: {id: 3, light: '#f1e3cf', mid: '#b9a58f', hot: '#ffffff', base: '#4a4038'},
+    investigation: {id: 3, light: '#9a7a5c', mid: '#5b4636', hot: '#a3363c', base: '#cfae7f', flash: '#a3363c'},
     fire: {id: 4, light: '#ffb23e', mid: '#ff5a1f', hot: '#ffe7a3', base: '#6a1408'}
   };
   const LIFE = 0.7; // Vivacity chosen for 0.7: organic, without distracting from the interview.
@@ -130,7 +132,10 @@ void main(){
  float ringR=Rs*(1.+burst*1.6);
  float ring=smoothstep(.03,.0,abs(r-ringR))*boom;
  col+=mix(uHot,vec3(1.),.6)*(ring+flash*.35*exp(-r*2.));alpha+=ring+flash*.3*exp(-r*2.);
- alpha=clamp(alpha,0.,1.);
+ // Fade to nothing before the edge of the square: otherwise its outline shows around the bubble.
+ float fade=smoothstep(1.,.78,r);
+ col*=fade;
+ alpha=clamp(alpha,0.,1.)*fade;
  gl_FragColor=vec4(col,alpha);
 }`;
 
@@ -213,7 +218,7 @@ void main(){
   void main(){float d=length(gl_PointCoord-.5);float k=smoothstep(.5,.15,d)*vA;gl_FragColor=vec4(vCol*k,min(k,1.));}`;
     const GLOW_VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
     const GLOW_FS = `precision mediump float;
-  uniform vec2 uRes;uniform float uTime,uAmp,uEnergy,uListen,uBurst;uniform vec3 uMid,uHot,uBase;
+  uniform vec2 uRes;uniform float uTime,uAmp,uEnergy,uListen,uBurst;uniform vec3 uMid,uHot,uBase,uFlash;
   void main(){
    vec2 uv=(gl_FragCoord.xy-.5*uRes)*2./min(uRes.x,uRes.y);
    float burst=uBurst>=0.?uBurst:99.;float boom=exp(-burst*2.2),flash=exp(-burst*9.);
@@ -223,8 +228,10 @@ void main(){
    float glow=exp(-max(r-Rs*.5,0.)*2.6)*(.2+.07*sin(uTime*1.05)+.2*uEnergy+.7*boom);
    float ring=smoothstep(.03,.0,abs(r-Rs*(1.+burst*1.6)))*boom;
    float fl=flash*.35*exp(-r*2.);
-   vec3 c=mix(uBase,uMid,.45)*glow+mix(uHot,vec3(1.),.6)*(ring+fl);
-   float a=clamp(glow*.55+ring+fl,0.,1.);
+   // Fade to nothing before the edge of the canvas: otherwise a faint square shows on dark panels.
+   float fade=smoothstep(1.,.78,r);
+   vec3 c=(mix(uBase,uMid,.45)*glow+uFlash*(ring+fl))*fade;
+   float a=clamp(glow*.55+ring+fl,0.,1.)*fade;
    gl_FragColor=vec4(c,a);
   }`;
     const compile = (vs, fs) => {
@@ -245,7 +252,7 @@ void main(){
     const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = (p, names) => Object.fromEntries(names.map(n => [n, gl.getUniformLocation(p, n)]));
     const pu = loc(points, ['uRes', 'uTime', 'uAmp', 'uEnergy', 'uAlert', 'uListen', 'uBurst', 'uSeed', 'uLife', 'uPx', 'uLight', 'uMid', 'uHot', 'uBase']);
-    const gu = loc(glow, ['uRes', 'uTime', 'uAmp', 'uEnergy', 'uListen', 'uBurst', 'uMid', 'uHot', 'uBase']);
+    const gu = loc(glow, ['uRes', 'uTime', 'uAmp', 'uEnergy', 'uListen', 'uBurst', 'uMid', 'uHot', 'uBase', 'uFlash']);
     const pa = gl.getAttribLocation(points, 'aP'), ga = gl.getAttribLocation(glow, 'a');
     return {
       draw(s) {
@@ -255,7 +262,7 @@ void main(){
         gl.useProgram(glow);
         gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(ga); gl.vertexAttribPointer(ga, 2, gl.FLOAT, false, 0, 0);
         gl.uniform2f(gu.uRes, s.width, s.height); gl.uniform1f(gu.uTime, s.time); gl.uniform1f(gu.uAmp, s.amp); gl.uniform1f(gu.uEnergy, s.energy);
-        gl.uniform1f(gu.uListen, s.listen); gl.uniform1f(gu.uBurst, s.burst); gl.uniform3fv(gu.uMid, s.mid); gl.uniform3fv(gu.uHot, s.hot); gl.uniform3fv(gu.uBase, s.base);
+        gl.uniform1f(gu.uListen, s.listen); gl.uniform1f(gu.uBurst, s.burst); gl.uniform3fv(gu.uMid, s.mid); gl.uniform3fv(gu.uHot, s.hot); gl.uniform3fv(gu.uBase, s.base); gl.uniform3fv(gu.uFlash, s.flash);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         gl.disableVertexAttribArray(ga);
         gl.useProgram(points);
@@ -354,7 +361,8 @@ void main(){
     if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
     const material = MATERIALS[companion.ownerDocument.documentElement.dataset.theme] || MATERIALS.pastel;
     renderer.draw({width, height, time: still ? 14 : now / 1000, amp, energy, alert, listen, burst: still ? -1 : burst,
-      seed, life: LIFE, light: hex(material.light), mid: hex(material.mid), hot: hex(material.hot), base: hex(material.base)});
+      seed, life: LIFE, light: hex(material.light), mid: hex(material.mid), hot: hex(material.hot), base: hex(material.base),
+      flash: material.flash ? hex(material.flash) : hex(material.hot).map(value => value + (1 - value) * .6)});
     return amp > 0.02 || energy > 0.02 || alert > 0.02 || listen > 0.02 || (burst >= 0 && burst < 3);
   }
   function frame(now) {

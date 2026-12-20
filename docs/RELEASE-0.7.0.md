@@ -34,6 +34,8 @@ La bulle devient une sphère de particules vivante, aux couleurs de chacune des 
 - Android ne peut plus livrer la réponse d’une page précédente à une nouvelle demande.
 - Sur ordinateur, les sources réellement consultées par la recherche sont retenues comme sur Android ; une adresse inventée reste refusée.
 - Application de bureau : plus de rechargement accidentel par Ctrl+R, plus d’outils de développement dans la version distribuée.
+- Ambiances foncées (Sombre, Matrix, Feu) : la carte « Interprete remonte aux sources… », les boutons d’export de l’archive, les extraits et les pastilles de sources étaient illisibles (texte clair sur fond clair) ; ils suivent maintenant l’ambiance. Les petits textes gris les plus pâles des ambiances claires sont assombris.
+- Bulle : plus de carré visible autour d’elle sur fond sombre ; sur les ambiances claires (Pastel, Enquête), ses couleurs sont renforcées pour qu’elle reste visible.
 
 ## Installation
 
